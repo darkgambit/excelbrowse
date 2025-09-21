@@ -1,0 +1,28 @@
+Option Explicit
+
+
+Sub Browseforfile()
+Dim File As FileDialog
+Set File = Application.FileDialog(msoFileDialogFilePicker)
+With File
+    .Title = "Browse For File"
+    .AllowMultiSelect = False
+    .Filters.Clear
+    .Filters.Add "Add Any File", "*.*"
+    If .Show <> -1 Then GoTo NoSel
+    ActiveSheet.Range("C27").Value = .SelectedItems(1)
+    ActiveSheet.Range("C29").Value = Dir(.SelectedItems(1))
+    
+    
+    
+NoSel:
+End With
+End Sub
+Sub OpenbrowseFile()
+    Dim filePath As String
+    filePath = ActiveSheet.Range("C27").Value
+    
+    If filePath <> "" Then
+        ThisWorkbook.FollowHyperlink Address:=filePath
+    End If
+End Sub
